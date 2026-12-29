@@ -1,0 +1,27 @@
+# Runs Rumbo on one machine. First time:
+#   printf 'RUMBO_PASSWORD=%s\nRUMBO_AGENT_KEY=%s\n' "choose-a-password" "$(openssl rand -hex 32)" > runtime.env
+#   mkdir -p data && sudo chown 1001:1001 data
+#   docker compose up -d --build
+# The app listens on 127.0.0.1:5070 only. Put HTTPS in front of it (Tailscale Serve, Caddy, nginx)
+# before opening it from another device, and keep RUMBO_SECURE=1 when you do.
+name: rumbo
+services:
+  app:
+    build: .
+    user: "1001:1001"
+    restart: unless-stopped
+    env_file: runtime.env
+    environment:
+      RUMBO_TZ: ${RUMBO_TZ:-Europe/Madrid}
+      RUMBO_SECURE: ${RUMBO_SECURE:-1}
+    ports: ["127.0.0.1:5070:5070"]
+    volumes: ["./data:/data"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 160m
+    healthcheck:
+      test: ["CMD", "/rumbo", "health"]
+      interval: 60s
+      timeout: 5s
+      retries: 3

@@ -1,0 +1,9 @@
+#!/bin/sh
+# An agent's door to Rumbo: already signed in and fixed to one server, so the agent never sees
+# or types the key. Copy it to the agent's machine, set the two paths below, chmod 755.
+set -eu
+export RUMBO_URL="${RUMBO_URL:-http://127.0.0.1:5070}"   # https://... needs a client built with --features tls
+export RUMBO_TZ="${RUMBO_TZ:-Europe/Madrid}"
+export RUMBO_KEY="$(cat /etc/rumbo-agent/key)"           # one line, the agent's key, readable only by the agent's user
+case "${1:-}" in serve) echo "not available here" >&2; exit 2;; esac
+exec /opt/rumbo-agent/rumbo "$@"

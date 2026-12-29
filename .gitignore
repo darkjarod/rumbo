@@ -1,0 +1,7 @@
+target/
+data/
+*.sqlite*
+.env*
+# Everything about one particular server (hosts, users, install scripts) stays out of the repository.
+deploy/
+runtime.env
