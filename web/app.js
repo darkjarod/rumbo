@@ -281,12 +281,17 @@ function drawWeek() {
   const from = monday(S.date), t = today();
   const cols = Array.from({ length: 7 }, (_, i) => {
     const d = addDays(from, i), list = dayEntries(d);
+    const meals = list.filter(e => e.kind === 'meal').sort((x, y) => (SLOTS.indexOf(x.slot) + 9) % 9 - (SLOTS.indexOf(y.slot) + 9) % 9), rest = list.filter(e => e.kind !== 'meal');
+    const kcal = Math.round(sumOf(meals, 'kcal'));
+    const row = e => `<div class="mini k-${e.kind} ${e.done ? 'is-done' : ''}">
+          <button class="tick" data-act="toggle" data-id="${e.id}" aria-pressed="${e.done ? 'true' : 'false'}" aria-label="${e.done ? 'Mark as not done' : 'Mark as done'}: ${esc(e.title)}">${icon('check')}</button>
+          <button class="mini-body" data-act="edit" data-id="${e.id}" title="${esc(e.title)}"><span class="mini-top">${e.start ? `<span class="time">${e.start}</span>` : ''}<span>${cap(e.kind === 'meal' ? e.slot || 'meal' : e.kind)}</span>${e.kind === 'meal' && e.kcal ? `<i>${Math.round(e.kcal)}</i>` : e.duration ? `<i>${e.duration} min</i>` : ''}</span><span class="mini-title">${esc(e.title)}</span></button></div>`;
     return `<section class="wk-day ${d === t ? 'now' : ''}">
       <a class="wk-head" href="#/day/${d}"><span>${WD[i]}</span><b>${parse(d).getDate()}</b><small>${list.length ? `${list.filter(e => e.done).length}/${list.length}` : ''}</small></a>
-      <div class="wk-list">${list.map(e => `<div class="mini k-${e.kind} ${e.done ? 'is-done' : ''}">
-          <button class="tick" data-act="toggle" data-id="${e.id}" aria-pressed="${e.done ? 'true' : 'false'}" aria-label="${e.done ? 'Mark as not done' : 'Mark as done'}: ${esc(e.title)}">${icon('check')}</button>
-          <button class="mini-body" data-act="edit" data-id="${e.id}">${e.start ? `<span class="time">${e.start}</span>` : ''}<span>${esc(e.title)}</span></button></div>`).join('')}
-        <button class="wk-add" data-act="new" data-date="${d}" aria-label="Add: ${fmt(d, { weekday: 'long' })}">${icon('plus')}</button></div>
+      ${list.length ? `<i class="wk-bar"><i style="width:${list.filter(e => e.done).length / list.length * 100}%"></i></i>` : ''}
+      <div class="wk-list">${rest.map(row).join('')}${!list.length ? '<p class="wk-none">Nothing planned</p>' : ''}</div>
+      ${meals.length ? `<h3 class="wk-sub"><span>Meals</span>${kcal ? `<small>${kcal} kcal</small>` : ''}</h3><div class="wk-list">${meals.map(row).join('')}</div>` : ''}
+      <button class="wk-add" data-act="new" data-date="${d}" aria-label="Add: ${fmt(d, { weekday: 'long' })}">${icon('plus')}</button>
     </section>`;
   }).join('');
   const to = addDays(from, 6);

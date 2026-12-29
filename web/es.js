@@ -4,7 +4,7 @@ const ES = {
   // navigation and shared
   'Main': 'Principal', 'Today': 'Hoy', 'Week': 'Semana', 'Month': 'Mes', 'Food': 'Comida', 'Training': 'Entreno', 'Routine': 'Rutina', 'Insights': 'Resumen', 'More': 'Más',
   'Tomorrow': 'Mañana', 'Yesterday': 'Ayer', 'Add': 'Añadir', 'Previous': 'Anterior', 'Next': 'Siguiente', 'Close': 'Cerrar', 'Cancel': 'Cancelar', 'Save': 'Guardar', 'Delete': 'Borrar', 'Open': 'Abrir', 'Edit': 'Editar',
-  'Task': 'Tarea', 'Event': 'Cita', 'Meal': 'Comida', 'Tasks': 'Tareas', 'Events': 'Citas', 'Meals': 'Comidas', 'Priority': 'Prioridad', 'Type': 'Tipo',
+  'Task': 'Tarea', 'Event': 'Cita', 'Meal': 'Comida', 'Tasks': 'Tareas', 'Events': 'Citas', 'Meals': 'Comidas', 'Nothing planned': 'Nada planeado', 'Priority': 'Prioridad', 'Type': 'Tipo',
   'Breakfast': 'Desayuno', 'Lunch': 'Comida', 'Snack': 'Merienda', 'Dinner': 'Cena', 'Other': 'Otros', 'Any time': 'A cualquier hora',
   'Easy': 'Suave', 'Medium': 'Media', 'Hard': 'Dura', 'Strength': 'Fuerza', 'Cardio': 'Cardio', 'Mobility': 'Movilidad', 'Sport': 'Deporte',
   'Week #': 'Semana #', '# kcal': '# kcal', '# min': '# min', '# g protein': '# g de proteína', '# kg': '# kg', '# h': '# h', 'Rest': 'Descanso',

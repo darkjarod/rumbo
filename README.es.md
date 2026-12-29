@@ -8,6 +8,9 @@
   <img src="docs/desktop-day.png" alt="El día en el ordenador: tareas, comidas con cantidades, hábitos y registro diario" width="100%">
 </p>
 <p>
+  <img src="docs/desktop-week.png" alt="La semana en el ordenador: cada día con sus tareas, entrenos y comidas con calorías" width="100%">
+</p>
+<p>
   <img src="docs/phone-day.png" alt="El día en el móvil" width="24%">
   <img src="docs/phone-food.png" alt="Calorías y macros comidos frente al objetivo diario" width="24%">
   <img src="docs/phone-food-plans.png" alt="Planes de comida con raciones" width="24%">
@@ -94,7 +97,7 @@ Un agente necesita tres cosas: el programa `rumbo`, una clave e instrucciones.
 **1. Dale una clave.** Cada línea `RUMBO_AGENT_KEY...` en el entorno del servidor es un agente:
 
 ```bash
-echo "RUMBO_AGENT_KEY_HERMES=$(openssl rand -hex 32)" >> runtime.env
+echo "RUMBO_AGENT_KEY_ASSISTANT=$(openssl rand -hex 32)" >> runtime.env
 docker compose up -d
 ```
 

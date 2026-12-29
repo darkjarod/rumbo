@@ -1,5 +1,5 @@
 // Keeps the app shell available when the connection drops. Data is never cached.
-const CACHE = 'rumbo-shell-v5';
+const CACHE = 'rumbo-shell-v6';
 const SHELL = ['/', '/app.css', '/app.js', '/es.js', '/icon.svg', '/fonts/Geist.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(

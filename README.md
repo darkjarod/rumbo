@@ -8,6 +8,9 @@
   <img src="docs/desktop-day.png" alt="The day view on a computer: tasks, meals with amounts, habits and the daily log" width="100%">
 </p>
 <p>
+  <img src="docs/desktop-week.png" alt="The week on a computer: each day with its tasks, training and meals with calories" width="100%">
+</p>
+<p>
   <img src="docs/phone-day.png" alt="The day on a phone" width="24%">
   <img src="docs/phone-food.png" alt="Calories and macros eaten against the daily target" width="24%">
   <img src="docs/phone-food-plans.png" alt="Meal plans with portions" width="24%">
@@ -94,7 +97,7 @@ An agent needs three things: the `rumbo` program, a key, and instructions.
 **1. Give it a key.** Every line `RUMBO_AGENT_KEY...` in the server's environment is one agent:
 
 ```bash
-echo "RUMBO_AGENT_KEY_HERMES=$(openssl rand -hex 32)" >> runtime.env
+echo "RUMBO_AGENT_KEY_ASSISTANT=$(openssl rand -hex 32)" >> runtime.env
 docker compose up -d
 ```
 
